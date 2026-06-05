@@ -383,13 +383,13 @@ export default function Home() {
 
         <div style={{ marginBottom: "15px" }}>
           <label>
-            <b>Passenger Name</b>
+            <b>Passenger Name or Booking Ref</b>
           </label>
           <input
             type="text"
             value={viewPassengerName}
             onChange={(e) => setViewPassengerName(e.target.value)}
-            placeholder="Enter name to view bookings"
+            placeholder="Enter passenger name or booking reference"
             style={{
               ...inputStyle,
               maxWidth: "350px",
