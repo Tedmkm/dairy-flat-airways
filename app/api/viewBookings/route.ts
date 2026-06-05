@@ -8,6 +8,7 @@ export async function GET(request: Request) {
     const db = client.db("airlineDB");
     const { searchParams } = new URL(request.url);
     const passengerName = searchParams.get("passengerName");
+    const bookingRef = searchParams.get("bookingRef");
 
     const schedules = await db.collection("schedules").find({}).toArray();
 
@@ -25,7 +26,13 @@ export async function GET(request: Request) {
       }))
     );
 
-    if (passengerName) {
+    if (bookingRef) {
+      bookings = bookings.filter(
+        (booking: any) =>
+          booking.bookingRef === bookingRef
+      );
+    }
+    else if (passengerName) {
       bookings = bookings.filter(
         (booking: any) =>
           booking.passengerName === passengerName

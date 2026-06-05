@@ -41,8 +41,11 @@ export default function Home() {
     }
   
     let url = "/api/viewBookings";
-  
-    if (viewPassengerName) {
+
+    if (viewPassengerName.startsWith("BK")) {
+      url = `/api/viewBookings?bookingRef=${viewPassengerName}`;
+    }
+    else if (viewPassengerName) {
       url = `/api/viewBookings?passengerName=${viewPassengerName}`;
     }
   
@@ -54,10 +57,10 @@ export default function Home() {
   };
 
   const bookFlight = async (flightNumber: string) => {
-    const name = prompt("Enter passenger name:");
+    const name = prompt("Enter Passenger Name or Booking Ref:");
   
     if (!name) {
-      alert("Passenger name is required");
+      alert("Passenger Name or Booking Ref is required");
       return;
     }
   
